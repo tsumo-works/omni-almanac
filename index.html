@@ -86,6 +86,10 @@
     .tip.blue { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
     .tip.green { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
     code { background: #f1f5f9; padding: 1px 6px; border-radius: 6px; font-size: 0.88em; color: #0f172a; }
+    .widget-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+    .widget-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; }
+    .widget-item strong { display: block; font-size: 0.92rem; color: var(--text); margin-bottom: 3px; }
+    .widget-item span { display: block; font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
     .faq dt { font-weight: 700; color: var(--text); margin-top: 14px; }
     .faq dd { margin: 4px 0 0; color: var(--muted); font-size: 0.93rem; }
     footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
@@ -107,7 +111,7 @@
           <img src="icon_512x512.png" alt="萬年曆圖示">
           <div>
             <h1>萬年曆 Omni Almanac 使用指南</h1>
-            <p>台灣繁體多國行事曆・通書擇日・八字合盤・天文星象・6 款桌面小工具（v2.3.2）</p>
+            <p>台灣繁體多國行事曆・通書擇日・八字合盤・天文星象・6 款桌面小工具（v2.3.6）</p>
           </div>
         </div>
         <div class="hero-actions">
@@ -261,9 +265,18 @@
           </div>
           <ul>
             <li><strong>精準時間選擇器</strong>：提醒與晨間鬧鐘支援 <code>▲▼</code> <strong>逐分（1 分鐘）微調</strong>、直接手動輸入（相容 12/24 小時制）與 <code>-5/+5/:00/:30</code> 快速鍵。</li>
-            <li><strong>每日晨間開運強提醒</strong>：可於「設定」開啟鎖屏顯示、長震動與 10 分鐘後再提醒，並內建「5 秒後鎖屏測試」。</li>
-            <li><strong>6 款桌面小工具</strong>：今日摘要動態天氣雲圖、本命運勢方位盤、今日宜忌速查、提醒與連假倒數、月相星象追蹤、桌面迷你月曆，午夜自動換日且僅顯示簡潔地點名稱。</li>
+            <li><strong>每日晨間開運強提醒</strong>：可於「設定」開啟鎖屏顯示、長震動與 10 分鐘後再提醒（單一音源不重疊，一般響鈴模式吃手機「鬧鐘音量」，並嚴格遵守靜音／震動／勿擾模式），內建「5 秒後鎖屏測試」。</li>
+            <li><strong>6 款桌面小工具</strong>：長按手機桌面即可新增，全部於每天午夜 <code>00:00:05</code> 自動換日，介面簡潔不顯示年份且僅呈現純地點名稱。</li>
           </ul>
+          <div class="widget-grid">
+            <div class="widget-item"><strong>1. 今日摘要動態天氣雲圖</strong><span>簡潔月／日、農曆、即時天空雲圖與日出日落、宜忌摘要；點擊回首頁。</span></div>
+            <div class="widget-item"><strong>2. 本命運勢方位盤</strong><span>當日分數與星等、本命／財／喜／福／煞方位圖示；點擊直達運勢頁。</span></div>
+            <div class="widget-item"><strong>3. 今日宜忌速查</strong><span>黃道吉日、建除沖煞與最多 6 項宜忌清單；點擊直達通書詳情。</span></div>
+            <div class="widget-item"><strong>4. 提醒與連假倒數</strong><span>自動合併最近自訂提醒與官方連假天數倒數；點擊直達提醒頁。</span></div>
+            <div class="widget-item"><strong>5. 月相星象追蹤</strong><span>高解析動態月相圓盤、照明率、日月升落與行星逆行摘要；點擊直達星象頁。</span></div>
+            <div class="widget-item"><strong>6. 桌面迷你月曆</strong><span>週日起始整月月曆（只顯示月份，無年份），標示今日、假日與農曆初一節氣。</span></div>
+          </div>
+          <div class="tip green">「每日晨間開運強提醒」採單一音源不重疊；一般響鈴模式吃手機「鬧鐘音量」，切換為靜音或勿擾模式則完全不出聲不震動（震動模式僅震動）。</div>
         </div>
       </div>
     </section>
@@ -278,8 +291,8 @@
         <dd>完全不需要。所有提醒、個人生辰、家人資料與偏好設定皆儲存於您的手機本機，移除或清除資料即完整刪除。</dd>
         <dt>Q2：為什麼會詢問定位權限？</dt>
         <dd>僅於您主動點擊「使用 GPS 自動定位」時判斷所在觀測城市，用於計算日出日落、月相時間與桌面小工具天氣；若不授權也可手動選擇城市。</dd>
-        <dt>Q3：晨間開運鬧鐘沒有準點響鈴怎麼辦？</dt>
-        <dd>請進入「設定 → 每日晨間開運提醒 → 鎖屏／省電權限檢查」，確認已開啟通知、精準鬧鐘與電池無限制，並可用「5 秒後鎖屏測試」立即驗證。</dd>
+        <dt>Q3：晨間開運鬧鐘沒有準點響鈴，或靜音時會響嗎？</dt>
+        <dd>請進入「設定 → 每日晨間開運提醒 → 鎖屏／省電權限檢查」，確認已開啟通知、精準鬧鐘與電池無限制，並可用「5 秒後鎖屏測試」立即驗證。一般響鈴模式下晨間強提醒依據手機「鬧鐘音量」播放（其他一般提醒依據「通知音量」）；手機切換為靜音或勿擾模式時，所有提醒皆完全不出聲不震動。</dd>
         <dt>Q4：如何換機備份資料？</dt>
         <dd>進入「設定」最下方點擊「複製 JSON 備份碼」妥善保存，到新手機點擊「從剪貼簿還原」即可完整復原。</dd>
         <dt>Q5：通書、八字與運勢結果僅供參考嗎？</dt>
