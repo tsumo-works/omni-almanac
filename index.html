@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>萬年曆 Omni Almanac｜Tsumo Works</title>
+  <style>
+    :root { --bg:#0d1527; --card:#172554; --paper:#fcf9f2; --gold:#f5b942; --muted:#cbd5e1; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:linear-gradient(160deg,#0d1527,#172554); color:#fffbf0; min-height:100vh; }
+    .wrap { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
+    .hero { display:flex; flex-wrap:wrap; gap:24px; align-items:center; margin-bottom:28px; }
+    .hero img.icon { width:96px; height:96px; border-radius:22px; border:2px solid rgba(245,185,66,.55); }
+    .hero h1 { margin:0 0 6px; font-size:32px; letter-spacing:.5px; }
+    .hero p { margin:0; color:var(--muted); font-size:15px; }
+    .banner { width:100%; border-radius:16px; border:1px solid rgba(245,185,66,.4); margin-bottom:24px; }
+    .links { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px; }
+    .links a { display:inline-block; padding:10px 18px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px; }
+    .links a.primary { background:var(--gold); color:#0d1527; }
+    .links a.sec { border:1px solid rgba(245,185,66,.5); color:#fffbf0; }
+    .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
+    .shots img { width:100%; border-radius:12px; border:1px solid rgba(255,255,255,.15); }
+    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:40px; }
+    footer a { color:var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <img class="icon" src="icon_512x512.png" alt="萬年曆圖示" />
+      <div>
+        <h1>萬年曆 Omni Almanac</h1>
+        <p>台灣繁體多國行事曆・通書擇日・八字合盤・天文星象・6 款桌面小工具</p>
+      </div>
+    </div>
+    <img class="banner" src="feature_graphic_1024x500.png" alt="萬年曆形象橫幅" />
+    <div class="links">
+      <a class="primary" href="user-guide.html">使用指南</a>
+      <a class="sec" href="privacy-policy.html">隱私權政策</a>
+      <a class="sec" href="https://omni-almanac1.web.app" target="_blank" rel="noopener">開啟網頁版</a>
+    </div>
+    <div class="shots">
+      <img src="screenshots/01_home_calendar.png" alt="主頁月曆" />
+      <img src="screenshots/02_tongshu_detail.png" alt="通書詳情" />
+      <img src="screenshots/03_fortune_bazi.png" alt="運勢與合拍" />
+      <img src="screenshots/04_holiday_month.png" alt="連假月曆" />
+      <img src="screenshots/05_finder_members.png" alt="擇日與合盤" />
+      <img src="screenshots/06_reminders_widgets.png" alt="提醒與小工具" />
+    </div>
+    <footer>© 2027 Tsumo Works (積木工坊) ・ Eric ・ <a href="mailto:cropsapp9901@gmail.com">cropsapp9901@gmail.com</a></footer>
+  </div>
+</body>
+</html>
