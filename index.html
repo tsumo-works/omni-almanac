@@ -1,53 +1,307 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>萬年曆 Omni Almanac｜Tsumo Works</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>萬年曆 Omni Almanac 使用操作指南</title>
   <style>
-    :root { --bg:#0d1527; --card:#172554; --paper:#fcf9f2; --gold:#f5b942; --muted:#cbd5e1; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; background:linear-gradient(160deg,#0d1527,#172554); color:#fffbf0; min-height:100vh; }
-    .wrap { max-width:920px; margin:0 auto; padding:40px 20px 64px; }
-    .hero { display:flex; flex-wrap:wrap; gap:24px; align-items:center; margin-bottom:28px; }
-    .hero img.icon { width:96px; height:96px; border-radius:22px; border:2px solid rgba(245,185,66,.55); }
-    .hero h1 { margin:0 0 6px; font-size:32px; letter-spacing:.5px; }
-    .hero p { margin:0; color:var(--muted); font-size:15px; }
-    .banner { width:100%; border-radius:16px; border:1px solid rgba(245,185,66,.4); margin-bottom:24px; }
-    .links { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px; }
-    .links a { display:inline-block; padding:10px 18px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px; }
-    .links a.primary { background:var(--gold); color:#0d1527; }
-    .links a.sec { border:1px solid rgba(245,185,66,.5); color:#fffbf0; }
-    .shots { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; }
-    .shots img { width:100%; border-radius:12px; border:1px solid rgba(255,255,255,.15); }
-    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:40px; }
-    footer a { color:var(--gold); }
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #b22d22;
+      --accent-soft: #fef2f2;
+      --accent-border: #fecaca;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--body);
+      line-height: 1.7;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 64px; }
+    header.hero {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 55%, #eff6ff 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+    .hero-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 64px; height: 64px; border-radius: 16px; border: 1px solid var(--border); background: #0f172a; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); }
+    .hero h1 { margin: 0; font-size: 1.65rem; color: var(--text); line-height: 1.25; }
+    .hero p { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-actions a {
+      text-decoration: none; font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 12px;
+      border: 1px solid var(--border); color: var(--text); background: #fff;
+    }
+    .hero-actions a.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .hero-banner { margin-top: 18px; width: 100%; border-radius: 16px; border: 1px solid var(--border); display: block; }
+    nav.quick-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; position: sticky; top: 10px; z-index: 20;
+      background: rgba(248, 250, 252, 0.92); backdrop-filter: blur(8px); padding: 8px 4px; border-radius: 14px;
+    }
+    nav.quick-nav a {
+      text-decoration: none; font-size: 0.84rem; font-weight: 700; color: var(--text); background: #fff;
+      border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px; transition: all 0.15s ease;
+    }
+    nav.quick-nav a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .steps-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .mini-step { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
+    .mini-step .num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 800; font-size: 0.92rem; margin-bottom: 8px; }
+    .mini-step h3 { margin: 0 0 6px; font-size: 1.02rem; color: var(--text); }
+    .mini-step p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    section.guide-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03); }
+    .guide-grid { display: grid; grid-template-columns: 1fr 250px; gap: 24px; align-items: start; }
+    .guide-grid.reverse { grid-template-columns: 250px 1fr; }
+    .guide-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tag { display: inline-block; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .tag.blue { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
+    .tag.green { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
+    section.guide-card h2 { margin: 0; font-size: 1.28rem; color: var(--text); }
+    .guide-body p { margin: 8px 0; font-size: 0.95rem; }
+    .guide-body ul { margin: 8px 0 12px; padding-left: 1.35rem; }
+    .guide-body li { margin-bottom: 6px; font-size: 0.94rem; }
+    .phone-frame { background: #0f172a; border-radius: 26px; padding: 7px; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16); justify-self: center; max-width: 240px; width: 100%; }
+    .phone-frame img { display: block; width: 100%; border-radius: 20px; cursor: zoom-in; background: #fff; }
+    .phone-cap { text-align: center; font-size: 0.76rem; color: #cbd5e1; padding: 6px 0 2px; }
+    .tip { border-radius: 12px; padding: 11px 14px; margin-top: 12px; font-size: 0.89rem; background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--amber-text); }
+    .tip.blue { background: var(--blue-soft); border-color: #bfdbfe; color: #1e3a8a; }
+    .tip.green { background: var(--green-soft); border-color: #bbf7d0; color: #166534; }
+    code { background: #f1f5f9; padding: 1px 6px; border-radius: 6px; font-size: 0.88em; color: #0f172a; }
+    .faq dt { font-weight: 700; color: var(--text); margin-top: 14px; }
+    .faq dd { margin: 4px 0 0; color: var(--muted); font-size: 0.93rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border); }
+    footer a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    #lightbox { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.88); z-index: 99; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    #lightbox img { max-width: 94vw; max-height: 92vh; border-radius: 14px; }
+    @media (max-width: 720px) {
+      .guide-grid, .guide-grid.reverse { grid-template-columns: 1fr; }
+      .guide-grid.reverse .phone-frame { order: 2; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hero">
-      <img class="icon" src="icon_512x512.png" alt="萬年曆圖示" />
-      <div>
-        <h1>萬年曆 Omni Almanac</h1>
-        <p>台灣繁體多國行事曆・通書擇日・八字合盤・天文星象・6 款桌面小工具</p>
+    <header class="hero">
+      <div class="hero-row">
+        <div class="brand">
+          <img src="icon_512x512.png" alt="萬年曆圖示">
+          <div>
+            <h1>萬年曆 Omni Almanac 使用指南</h1>
+            <p>台灣繁體多國行事曆・通書擇日・八字合盤・天文星象・6 款桌面小工具（v2.3.2）</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="primary" href="https://omni-almanac1.web.app" target="_blank" rel="noopener noreferrer">開啟網頁版</a>
+          <a href="privacy-policy.html">隱私權政策</a>
+        </div>
+      </div>
+      <img class="hero-banner" src="feature_graphic_1024x500.png" alt="萬年曆形象橫幅">
+    </header>
+
+    <nav class="quick-nav" aria-label="快速導覽">
+      <a href="#sec-home">主頁月曆</a>
+      <a href="#sec-tongshu">通書 13 時辰</a>
+      <a href="#sec-fortune">運勢・八字・合拍</a>
+      <a href="#sec-holiday">連假攻略</a>
+      <a href="#sec-finder">擇日與家人編輯</a>
+      <a href="#sec-widgets">鬧鐘與 6 款小工具</a>
+      <a href="#sec-faq">常見問題</a>
+    </nav>
+
+    <div class="steps-3">
+      <div class="mini-step">
+        <div class="num">1</div>
+        <h3>主頁月曆原地查</h3>
+        <p>週日起始月曆下方可直接切換「通書／運勢／天文／星象」，點年月標題可快速跳轉 1950–2070 年。</p>
+      </div>
+      <div class="mini-step">
+        <div class="num">2</div>
+        <h3>設定個人本命與生辰</h3>
+        <p>到「設定」輸入出生西元年自動換算生肖，也可選填月日時計算生辰八字與五行（僅存本機不上傳）。</p>
+      </div>
+      <div class="mini-step">
+        <div class="num">3</div>
+        <h3>加入 6 款桌面小工具</h3>
+        <p>長按手機桌面新增小工具，每天午夜自動換日，免開 App 即可看今日宜忌、天氣、月相與連假倒數。</p>
       </div>
     </div>
-    <img class="banner" src="feature_graphic_1024x500.png" alt="萬年曆形象橫幅" />
-    <div class="links">
-      <a class="primary" href="user-guide.html">使用指南</a>
-      <a class="sec" href="privacy-policy.html">隱私權政策</a>
-      <a class="sec" href="https://omni-almanac1.web.app" target="_blank" rel="noopener">開啟網頁版</a>
-    </div>
-    <div class="shots">
-      <img src="screenshots/01_home_calendar.png" alt="主頁月曆" />
-      <img src="screenshots/02_tongshu_detail.png" alt="通書詳情" />
-      <img src="screenshots/03_fortune_bazi.png" alt="運勢與合拍" />
-      <img src="screenshots/04_holiday_month.png" alt="連假月曆" />
-      <img src="screenshots/05_finder_members.png" alt="擇日與合盤" />
-      <img src="screenshots/06_reminders_widgets.png" alt="提醒與小工具" />
-    </div>
-    <footer>© 2027 Tsumo Works (積木工坊) ・ Eric ・ <a href="mailto:cropsapp9901@gmail.com">cropsapp9901@gmail.com</a></footer>
+
+    <section class="guide-card" id="sec-home">
+      <div class="guide-grid">
+        <div class="guide-body">
+          <div class="guide-head">
+            <span class="tag">步驟一</span>
+            <h2>主頁月曆與大字清晰模式</h2>
+          </div>
+          <ul>
+            <li><strong>週日起始月曆</strong>：清晰標記週末、國定假日、農曆初一／十五、節氣、月相與本命生肖相沖日，點右側膠囊「今天」立刻返回今日。</li>
+            <li><strong>原地切換四分頁</strong>：日曆下方摘要卡原地切換「通書／運勢／天文／星象」，點擊「看更多詳細資料 ›」才進入全螢幕詳情頁。</li>
+            <li><strong>雙主題與大字清晰模式</strong>：右上角可一鍵切換「新中式紙感」／「深色天文星空」雙主題，或開啟「大字清晰模式」放大全站字體，上方快捷框保留「唸給我聽」與「找好日子」雙按鈕。</li>
+          </ul>
+          <div class="tip">點選任一張手機預覽圖皆可放大檢視細節。</div>
+        </div>
+        <div class="phone-frame">
+          <img src="screenshots/01_home_calendar.png" alt="主頁月曆與摘要" onclick="openLb(this.src)">
+          <div class="phone-cap">主頁月曆與連假標記</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-tongshu">
+      <div class="guide-grid reverse">
+        <div class="phone-frame">
+          <img src="screenshots/02_tongshu_detail.png" alt="通書詳情與 13 時辰" onclick="openLb(this.src)">
+          <div class="phone-cap">通書與早子／晚子 13 時辰</div>
+        </div>
+        <div class="guide-body">
+          <div class="guide-head">
+            <span class="tag blue">通書詳情</span>
+            <h2>完整黃曆、13 時辰與日籤分享</h2>
+          </div>
+          <ul>
+            <li><strong>早子／晚子 13 時辰</strong>：精確區分早子時（00:00–00:59）與晚子時（23:00–23:59），標記十二天神吉凶。</li>
+            <li><strong>傳統通書與多曆法</strong>：完整呈現干支納音、建除十二神、二十八星宿、胎神、彭祖百忌、四吉位（財／喜／福／貴）與民國、日本年號、佛曆、伊斯蘭曆對照。</li>
+            <li><strong>語音朗讀與星空日籤</strong>：右上角支援台灣繁體語音完整朗讀今日通書，並可一鍵產生高對比星空金框 PNG 日籤分享給親友。</li>
+          </ul>
+          <div class="tip blue">進入全螢幕當日詳情頁後，直接左右滑動即可 1:1 切換前一天／後一天。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-fortune">
+      <div class="guide-grid">
+        <div class="guide-body">
+          <div class="guide-head">
+            <span class="tag green">個人化</span>
+            <h2>個人運勢、生辰八字與雙人合拍</h2>
+          </div>
+          <ul>
+            <li><strong>生辰八字與五行</strong>：支援國曆輸入與農曆生日反推國曆（含閏月檢查），呈現年／月／日／時柱與五行分佈，僅儲存於本機裝置。</li>
+            <li><strong>今日雙人合拍</strong>：於「擇日 → 多人合盤」新增家人或伴侶後，運勢頁即呈現三維互動進度條（溝通默契／節奏協調／情緒氛圍）、關係標籤、避開提醒與最佳互動時辰。</li>
+            <li><strong>黃金吉時與方位羅盤</strong>：僅顯示今日尚未過去的吉時並依時間排序，點鈴鐺即可設提醒；點擊方位盤可切換「固定北向」與「實時感測羅盤」。</li>
+          </ul>
+          <div class="tip green">所有個人生辰與家人資料皆僅存於手機本機，不需登入、不上傳伺服器。</div>
+        </div>
+        <div class="phone-frame">
+          <img src="screenshots/03_fortune_bazi.png" alt="運勢八字與雙人合拍" onclick="openLb(this.src)">
+          <div class="phone-cap">運勢、雙人合拍與方位盤</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-holiday">
+      <div class="guide-grid reverse">
+        <div class="phone-frame">
+          <img src="screenshots/04_holiday_month.png" alt="連假攻略與月曆標記" onclick="openLb(this.src)">
+          <div class="phone-cap">12 國行事曆與連假攻略</div>
+        </div>
+        <div class="guide-body">
+          <div class="guide-head">
+            <span class="tag">工具箱</span>
+            <h2>12 國行事曆、連假月曆標記與 .ics 匯出</h2>
+          </div>
+          <ul>
+            <li><strong>五大實用工具</strong>：日期計算機、可自訂世界時鐘、24 節氣養生百科、連假攻略與離線白話擇日問答。</li>
+            <li><strong>連假醒目標記</strong>：點選任一段 3 天以上連假，即開啟該完整月份的連假月曆，以<strong>琥珀金框＋「連假」徽章</strong>標記每一天與請假建議；按返回鍵會精準退回連假分頁。</li>
+            <li><strong>匯出年度假日</strong>：支援一鍵匯出 <code>.ics</code> 行事曆檔，方便匯入系統行事曆。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-finder">
+      <div class="guide-grid">
+        <div class="guide-body">
+          <div class="guide-head">
+            <span class="tag blue">擇日合盤</span>
+            <h2>單人擇日與家人資料行內編輯</h2>
+          </div>
+          <ul>
+            <li>依嫁娶、入宅、開市、簽約等常見事項篩選適合吉日，並可勾選「僅看週末」與「排除沖煞」。</li>
+            <li>新增家人或伴侶時輸入出生西元年會自動換算生肖與星座；已新增的成員點擊右側<strong>鉛筆圖示</strong>即可隨時原位編輯儲存。</li>
+          </ul>
+        </div>
+        <div class="phone-frame">
+          <img src="screenshots/05_finder_members.png" alt="擇日與多人合盤" onclick="openLb(this.src)">
+          <div class="phone-cap">擇日與成員行內編輯</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-widgets">
+      <div class="guide-grid reverse">
+        <div class="phone-frame">
+          <img src="screenshots/06_reminders_widgets.png" alt="6 款桌面小工具" onclick="openLb(this.src)">
+          <div class="phone-cap">6 款原生桌面小工具</div>
+        </div>
+        <div class="guide-body">
+          <div class="guide-head">
+            <span class="tag green">桌面與提醒</span>
+            <h2>晨間開運鬧鐘與 6 款桌面小工具</h2>
+          </div>
+          <ul>
+            <li><strong>精準時間選擇器</strong>：提醒與晨間鬧鐘支援 <code>▲▼</code> <strong>逐分（1 分鐘）微調</strong>、直接手動輸入（相容 12/24 小時制）與 <code>-5/+5/:00/:30</code> 快速鍵。</li>
+            <li><strong>每日晨間開運強提醒</strong>：可於「設定」開啟鎖屏顯示、長震動與 10 分鐘後再提醒，並內建「5 秒後鎖屏測試」。</li>
+            <li><strong>6 款桌面小工具</strong>：今日摘要動態天氣雲圖、本命運勢方位盤、今日宜忌速查、提醒與連假倒數、月相星象追蹤、桌面迷你月曆，午夜自動換日且僅顯示簡潔地點名稱。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-faq">
+      <div class="guide-head">
+        <span class="tag">FAQ</span>
+        <h2>常見問題</h2>
+      </div>
+      <dl class="faq">
+        <dt>Q1：需要註冊或登入帳號嗎？</dt>
+        <dd>完全不需要。所有提醒、個人生辰、家人資料與偏好設定皆儲存於您的手機本機，移除或清除資料即完整刪除。</dd>
+        <dt>Q2：為什麼會詢問定位權限？</dt>
+        <dd>僅於您主動點擊「使用 GPS 自動定位」時判斷所在觀測城市，用於計算日出日落、月相時間與桌面小工具天氣；若不授權也可手動選擇城市。</dd>
+        <dt>Q3：晨間開運鬧鐘沒有準點響鈴怎麼辦？</dt>
+        <dd>請進入「設定 → 每日晨間開運提醒 → 鎖屏／省電權限檢查」，確認已開啟通知、精準鬧鐘與電池無限制，並可用「5 秒後鎖屏測試」立即驗證。</dd>
+        <dt>Q4：如何換機備份資料？</dt>
+        <dd>進入「設定」最下方點擊「複製 JSON 備份碼」妥善保存，到新手機點擊「從剪貼簿還原」即可完整復原。</dd>
+        <dt>Q5：通書、八字與運勢結果僅供參考嗎？</dt>
+        <dd>是的，所有宜忌、干支八字、運勢評分、合盤分析與方位羅盤皆依傳統曆法規則演算，僅供傳統文化與日常參考。</dd>
+      </dl>
+    </section>
+
+    <footer>
+      &copy; 2027 Tsumo Works (積木工坊) · 作者：Eric · 萬年曆（Omni Almanac）｜
+      <a href="privacy-policy.html">隱私權政策</a> ·
+      <a href="mailto:cropsapp9901@gmail.com">cropsapp9901@gmail.com</a>
+    </footer>
   </div>
+
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lb-img" src="" alt="放大預覽">
+  </div>
+  <script>
+    function openLb(src) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lightbox').style.display = 'flex';
+    }
+  </script>
 </body>
 </html>
