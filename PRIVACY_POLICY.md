@@ -1,6 +1,6 @@
 # 萬年曆 Omni Almanac — 隱私權政策
 
-- **應用程式名稱**：萬年曆 Omni Almanac（`com.omnialmanac.omni_almanac`）
+- **應用程式名稱**：萬年曆 Omni Almanac（`com.cropsevo.omnialmanac`）
 - **開發者／工作室**：Tsumo Works (積木工坊)
 - **作者**：Eric
 - **聯絡信箱**：cropsapp9901@gmail.com
